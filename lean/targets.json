@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-095845-A8A5-BalaA383166EventualPeriodicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the integer sequence A383166 with exponential generating function\n\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n=\\frac{1}{6}\\left(\\log\\!\\left(1+\\frac{\\exp(2x)-1}{2}\\right)\\right)^3.\n$$\n\nPeter Bala conjectured that for every positive integer $k$ there exist a nonnegative integer $N$ and a positive integer $p$ such that\n\n$$\na(n+p)\\equiv a(n)\\pmod{k}\\qquad\\text{for all }n\\ge N.\n$$",
+          "title": "Bala’s eventual periodicity conjecture for OEIS A383166",
+          "value": "The entry illustrates the conjecture modulo $5$ with an apparent period of $20$ starting at index $4$."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 OEIS A383166 的整数数列，其指数生成函数为\n\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n=\\frac{1}{6}\\left(\\log\\!\\left(1+\\frac{\\exp(2x)-1}{2}\\right)\\right)^3.\n$$\n\nPeter Bala 猜想，对每个正整数 $k$，都存在非负整数 $N$ 和正整数 $p$，使得对所有 $n\\ge N$ 都有\n\n$$\na(n+p)\\equiv a(n)\\pmod{k}.\n$$",
+          "title": "Peter Bala 的 OEIS A383166 最终周期性猜想",
+          "value": "原文以模 $5$ 的情形为例，观察到从下标 $4$ 起似乎以 $20$ 为周期。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A383166, COMMENTS, Peter Bala’s contribution of 17 February 2026, the sentence “Conjecture: the sequence {a(n)} reduced modulo a positive integer k is eventually periodic.” The entry heading gives the exponential generating function and OFFSET gives initial index 0.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring contributors proved eventual periodicity for every positive modulus in bala_conjecture_a383166. Their generating_equation identifies the integer sequence in the proof with the exponential generating function in the OEIS entry.",
+        "revision": "f12a3c449776931e1e8e2986c291927edb777cd8",
+        "sha256": "ff02ec2286b89f8cd5f2b3774609fc29346fe0f8fc82d0d3fe7459d757104bda"
+      },
+      "state": "preparing",
+      "target_digest": "1b4905e27dd9db4a709bf5488195ee0d022e16b84a6cad609c6d3c355f5aa31f"
+    }
+  }
 }
