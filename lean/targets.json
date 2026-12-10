@@ -24,6 +24,30 @@
           "value": "原文以模 $5$ 的情形为例，观察到从下标 $4$ 起似乎以 $20$ 为周期。"
         }
       },
+      "review": {
+        "boundary_cases": "Modulus one and onset zero are allowed. The index equal to N is included, a(0)=0, and the period must be strictly positive.",
+        "correspondence": {
+          "conclusion": "Every positive modulus admits an onset and a positive period giving equal residues for every term of the tail and its shifted counterpart.",
+          "correspondence": "The frozen coefficient formula unfolds to a 3 in the pinned module. Its generating equation guarantees exact integer coefficients. Equality in ZMod k gives the stated congruence.",
+          "definitions": "The formal logarithm takes one plus half of the difference exp(2x)−1. Its cube is divided by 3 factorial, and the ordinary coefficient of degree n is multiplied by n factorial.",
+          "hypotheses": "The modulus and the period are positive integers. Indices and the onset are natural numbers, and the tail includes its starting index.",
+          "reviewer": "site-review-gcG9DEQEA7_fYxRPiEQsz6a4Iqe7Z8EgpoaaYzZkJHU",
+          "scope": "The proposition covers A383166 and every positive modulus. The modulo-five example illustrates it. The separate A383165 conjecture concerns column 2.",
+          "source_statement": "The OEIS heading defines A383166 through its exponential generating function. Bala’s comment of 17 February 2026 conjectures eventual periodicity modulo every positive integer."
+        },
+        "dependencies": "Mathlib supplies the formal power series and residue rings. The fixed generating_equation establishes exact coefficients and the cited column-three theorem proves eventual periodicity.",
+        "domains": "The generating function is a rational formal power series. Its exponential coefficients are integers indexed from zero. Reduction uses integer casts to ZMod k.",
+        "evidence": {
+          "audit_sha256": "15bc7758fc80009bd0ee80ed14868ecd503b05e9dd533244f6148f414384c9dc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "146e358b2dcb41e8328d3478127f7c29a911def9c597ed310a30b18624620643"
+        },
+        "nonvacuity": "Positive natural moduli exist and every natural onset gives an infinite tail containing its first index. A positive shift compares distinct indices.",
+        "preparer": "site-publication-f12a3c449776931e1e8e2986c291927edb777cd8",
+        "reviewer": "site-review-gcG9DEQEA7_fYxRPiEQsz6a4Iqe7Z8EgpoaaYzZkJHU",
+        "source_sha256": "ff02ec2286b89f8cd5f2b3774609fc29346fe0f8fc82d0d3fe7459d757104bda",
+        "target_digest": "1b4905e27dd9db4a709bf5488195ee0d022e16b84a6cad609c6d3c355f5aa31f"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "f12a3c449776931e1e8e2986c291927edb777cd8",
         "sha256": "ff02ec2286b89f8cd5f2b3774609fc29346fe0f8fc82d0d3fe7459d757104bda"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b4905e27dd9db4a709bf5488195ee0d022e16b84a6cad609c6d3c355f5aa31f"
     }
   }
