@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponential has constant coefficient one, so the logarithm and its cube have zero constant coefficient.",
+      "clause": "egf",
+      "conclusion": "The frozen formula reproduces the cubed logarithm divided by six in the heading of A383166.",
+      "definitions": "Rescaling the exponential by 2 gives exp(2x). The logarithm of one plus half of exp(2x)−1 is cubed and multiplied by 1/3!.",
+      "dependencies": "Mathlib supplies the formal series operations. The pinned generating_equation at column 3 identifies the exponential coefficients.",
+      "hypotheses": "The defining series is over the rationals. The OEIS entry specifies the associated integer exponential coefficients.",
+      "nonvacuity": "A formal series fixes every coefficient uniquely. Varying the modulus leaves the defining series fixed.",
+      "quantifiers": "The sum ranges over all natural indices starting at zero. The same series defines each term independently of the modulus.",
+      "scope_and_credit": "Seiichi Manyama authored the entry and its heading fixes the cubic column. Peter Bala posed the periodicity conjecture in the comments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the inner series has constant coefficient one and the formal logarithm has constant coefficient zero.",
+      "clause": "formal-log",
+      "conclusion": "The formal logarithm is taken before the third power and supplies the single fixed series defining all terms.",
+      "definitions": "Subtracting one from the rescaled exponential and halving the difference gives the nonconstant part of the logarithm input.",
+      "dependencies": "The pinned module records H_zero and L_zero for the inner series and logarithm used by the frozen Mathlib definition.",
+      "hypotheses": "The input to logOf has constant coefficient one, so subtracting one gives a valid formal substitution into log(1+x).",
+      "nonvacuity": "The logarithm is defined over the rationals because its input differs from one by a series of zero constant coefficient.",
+      "quantifiers": "The formal series is used for the coefficient at every natural index. There is no analytic convergence condition.",
+      "scope_and_credit": "The formal power series interpretation gives the coefficient convention for the generating function in Manyama’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the factorial is one and the cubed logarithm has zero constant coefficient, giving a(0)=0.",
+      "clause": "integer-coefficients",
+      "conclusion": "At column 3 the generating equation identifies a(n) divided by n factorial with the ordinary coefficient of degree n.",
+      "definitions": "The coefficient of x to the power n is multiplied by n factorial. The target takes the normalized rational numerator.",
+      "dependencies": "The coefficient definition unfolds to the pinned a 3. Its generating_equation establishes that numerator extraction is exact.",
+      "hypotheses": "The source specifies an integer sequence. The fixed generating equation verifies that the rational product is integral.",
+      "nonvacuity": "Natural factorials are positive, so recovering the integer exponential coefficient from the ordinary coefficient is valid at every index.",
+      "quantifiers": "Each natural index n, including zero, determines an integer term by the same formula independently of the modulus.",
+      "scope_and_credit": "The OEIS entry supplies the offset and generating function. TrureTuring supplies the exact integrality correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one and onset zero are permitted. The antecedent excludes modulus zero, and the witness condition excludes period zero.",
+      "clause": "modulus-and-witnesses",
+      "conclusion": "Eventual periodicity requires an onset and a positive period for every permitted modulus.",
+      "definitions": "N is the onset of the repeating tail and p is its shift. Lean places both witnesses in the natural numbers.",
+      "dependencies": "The quantifier prefix is part of the frozen proposition. The pinned bala_conjecture_a383166 supplies these same witnesses.",
+      "hypotheses": "The positive-modulus premise includes one and composite moduli. Strict positivity of p is an obligation on the witness.",
+      "nonvacuity": "There are eligible positive moduli, including five. A positive period rules out the identity shift.",
+      "quantifiers": "For every natural k with 0 < k there exist natural N and p. The two witnesses may depend on the modulus.",
+      "scope_and_credit": "Bala quantifies over every positive modulus. The modulus-five observation illustrates the claim and leaves the witnesses existential.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes n equal to N. At modulus one there is just one residue class, a valid boundary case.",
+      "clause": "tail-congruence",
+      "conclusion": "The assertion compares a(n+p) with a(n) in ZMod k at every index from N onward.",
+      "definitions": "Congruence of integer terms modulo k is equality of their integer casts into the residue ring ZMod k.",
+      "dependencies": "Mathlib provides the residue ring and integer casts. The pinned column-three theorem gives the identical equality.",
+      "hypotheses": "The tail assumption N ≤ n is inclusive. Throughout the tail, the modulus and both witnesses stay fixed.",
+      "nonvacuity": "Every natural onset gives an infinite tail containing its first index N, where the congruence is required.",
+      "quantifiers": "For each fixed positive k and its witnesses N and p, every natural n with N ≤ n must satisfy the equality.",
+      "scope_and_credit": "Bala’s comments pose this eventual congruence for A383166. TrureTuring’s named theorem proves the positive assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "146e358b2dcb41e8328d3478127f7c29a911def9c597ed310a30b18624620643",
+  "repository": "lean4human/L4H-20261210-095845-A8A5-BalaA383166EventualPeriodicity",
+  "reviewer_operation": "site-review-gcG9DEQEA7_fYxRPiEQsz6a4Iqe7Z8EgpoaaYzZkJHU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The heading gives the cubed logarithm divided by six, OFFSET gives index zero, and Bala’s dated comments supply the single eventual-periodicity conjecture. The frozen README and Target.lean account for the formal series and exact integer coefficients, every positive modulus, the existential onset and positive period, and congruence throughout the inclusive tail. The modulo-five case is illustrative. The related A383165 conjecture concerns column 2.",
+  "source_digest": "ff02ec2286b89f8cd5f2b3774609fc29346fe0f8fc82d0d3fe7459d757104bda",
+  "target_id": "proposition"
+}
